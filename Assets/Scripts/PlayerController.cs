@@ -17,6 +17,8 @@ public class PlayerController : MonoBehaviour
     Rigidbody2D rb;
 
     private Button restartButton;
+    private Button shopButton;
+    private VisualElement shopScreen;
 
     public UIDocument uiDocument;
 
@@ -32,16 +34,41 @@ public class PlayerController : MonoBehaviour
 
     public ParticleSystem speedParticles;
 
+    public static bool isGameStarted = false;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+
         score = PlayerPrefs.GetInt("SavedScore", 0);
         rb = GetComponent<Rigidbody2D>();
         scoreText = uiDocument.rootVisualElement.Q<Label>("ScoreLabel");
         restartButton = uiDocument.rootVisualElement.Q<Button>("RestartButton");
-        restartButton.style.display = DisplayStyle.None;
+        shopButton = uiDocument.rootVisualElement.Q<Button>("ShopButton");
+        shopScreen = uiDocument.rootVisualElement.Q<VisualElement>("ShopScreen");
 
+        scoreText.text = ": " + score;
+
+        Label shopTitle = shopScreen.Q<Label>();
+        shopTitle.text = "Shop";
+        shopTitle.style.color = Color.white;
+        shopScreen.style.display = DisplayStyle.None;
+
+        shopButton.BringToFront();
         restartButton.clicked += ReloadScene;
+        shopButton.clicked += ToggleShop;
+
+
+        if (!isGameStarted)
+        {
+            Destroy(gameObject);
+            restartButton.text = "Start";
+        }else
+        {
+            restartButton.text = "Restart";
+            restartButton.style.display = DisplayStyle.None;
+            shopButton.style.display = DisplayStyle.None;
+        }
     }
 
     // Update is called once per frame
@@ -49,7 +76,7 @@ public class PlayerController : MonoBehaviour
     {
         
         elapsedTime += Time.deltaTime;
-        scoreText.text = "Score: " + score;
+        scoreText.text = ": " + score;
         //Debug.Log("score: "+ score);
 
         if (Mouse.current.leftButton.isPressed)
@@ -101,6 +128,8 @@ public class PlayerController : MonoBehaviour
         Destroy(gameObject);
         Instantiate(explosionEffect, transform.position, transform.rotation);
         restartButton.style.display = DisplayStyle.Flex;
+        scoreText.text = ": " + score;
+        shopButton.style.display = DisplayStyle.Flex;
     }
 
     public void SaveScore()
@@ -116,6 +145,28 @@ public class PlayerController : MonoBehaviour
 
     void ReloadScene()
     {
+        isGameStarted = true;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    void ToggleShop()
+    {
+        if (shopScreen.style.display.value == DisplayStyle.None)
+        {
+            shopScreen.style.display = DisplayStyle.Flex;
+            restartButton.style.display = DisplayStyle.None;
+            shopButton.text = "Back";
+        }else
+        {
+            shopScreen.style.display = DisplayStyle.None;
+            restartButton.style.display = DisplayStyle.Flex;
+            shopButton.text = "Shop";
+        }
+    }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetStaticState()
+    {
+        isGameStarted = false;
     }
 }

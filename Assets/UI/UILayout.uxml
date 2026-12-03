@@ -1,4 +1,9 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <ui:Label text="Score: 0" name="ScoreLabel" style="left: 11px; top: 6px; -unity-font-style: bold; color: rgb(255, 255, 255);"/>
-    <ui:Button text="Restart" name="RestartButton" style="align-self: center; top: 50%; position: absolute; -unity-font-style: bold; color: rgb(255, 255, 255); left: auto; background-color: rgb(55, 55, 55);"/>
+    <ui:Button text="Restart" name="RestartButton" style="align-self: center; top: 45%; position: absolute; -unity-font-style: bold; color: rgb(255, 255, 255); left: auto; background-color: rgb(55, 55, 55);"/>
+    <ui:Label text=": 0" name="ScoreLabel" style="left: 38px; top: 6px; -unity-font-style: bold; color: rgb(255, 255, 255);"/>
+    <ui:VisualElement style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Sprites/star.png?fileID=2800000&amp;guid=ea3575d0f94d2e1469051410be990718&amp;type=3#star&quot;); background-size: 100% 100%; position: absolute; height: 20px; width: 18px; top: 13px; left: 19px;"/>
+    <ui:Button text="Shop" name="ShopButton" style="align-self: center; top: 60%; position: absolute; -unity-font-style: bold; color: rgb(255, 255, 255); left: auto; background-color: rgb(55, 55, 55);"/>
+    <ui:VisualElement name="ShopScreen" style="flex-grow: 1; align-items: center; justify-content: center; display: none;">
+        <ui:Label text="Label" style="-unity-font-style: bold;"/>
+    </ui:VisualElement>
 </ui:UXML>
